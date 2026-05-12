@@ -1,0 +1,32 @@
+{
+  "name": "voice-agent-pro",
+  "version": "1.0.0",
+  "description": "Voice Agent Pro — Full-Stack SaaS Application",
+  "private": true,
+  "scripts": {
+    "dev":        "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "nodemon backend/server.js",
+    "server:start":"node backend/server.js",
+    "client:dev": "vite frontend/ --port 3000",
+    "client:build":"vite build frontend/",
+    "db:migrate": "psql -U $DB_USER -d $DB_NAME -f backend/schema.sql",
+    "db:seed":    "node backend/seed.js",
+    "test":       "jest --coverage",
+    "lint":       "eslint . --ext .js,.jsx",
+    "docker:up":  "docker compose up -d",
+    "docker:down":"docker compose down"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "devDependencies": {
+    "concurrently":   "^8.2.2",
+    "nodemon":        "^3.1.0",
+    "eslint":         "^8.57.0",
+    "jest":           "^29.7.0",
+    "supertest":      "^6.3.4",
+    "vite":           "^5.2.0",
+    "@vitejs/plugin-react": "^4.2.1"
+  }
+}
